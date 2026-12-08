@@ -1,189 +1,283 @@
 export const BRAND_IDENTITY = {
-  name: "ZÄFIZZY",
-  tagline: "ACQUIRE THE WORLD",
-  subheading: "PERFUMERS & PERFUMERY",
-  arabicScript: "زافيزي",
-  theme: "White & Deep Navy Edition",
+  name: 'ZÄFIZZY',
+  displayName: 'ZAFIZZY Perfumers & Perfumery',
+  tagline: 'ACQUIRE THE WORLD',
+  subheading: 'PERFUMERS & PERFUMERY',
+  motto: 'THINK LUXURIOUS',
+  arabicScript: 'زافعزي',
+  location: 'Pondicherry, South India',
+  theme: 'White & Deep Navy Edition',
+  contact: {
+    whatsappNumber: '15807861786',
+    displayPhone: '+1 580 (786) 1786',
+    telHref: 'tel:+15807861786',
+    whatsappUrl: 'https://wa.me/15807861786',
+    whatsappBusinessQrUrl: 'https://wa.me/message/DO3GW5IDHFX7L1',
+    greetingName: 'ZAFIZZY Perfumers & Perfumery',
+  },
   tokens: {
-    pureWhite: "#FFFFFF",
-    midnightNavy: "#101E38",
-    warmIvory: "#F4F2ED",
-    mistBlue: "#D8DFE9",
-    secondaryText: "#5A6882",
-    accentGold: "#CBBBA0",
+    pureWhite: '#FFFFFF',
+    midnightNavy: '#101E38',
+    warmIvory: '#F4F2ED',
+    mistBlue: '#D8DFE9',
+    secondaryText: '#5A6882',
+    accentGold: '#CBBBA0',
   },
   assets: {
-    logo: "/assets/ZAFIZZY Logo.psd.webp",
-    bismillah: "/assets/bismillah.webp",
-    poemForHim: "/assets/poem-for-him.webp",
-    poemForHer: "/assets/poem-for-her.webp",
-    pattern: "/assets/BG.webp",
-    signatureBottle: "/assets/signature-bottle.webp",
-    fragranceWorld: "/assets/fragrance-world.webp",
-  }
+    logo: '/assets/ZAFIZZY Logo.psd.webp',
+    bismillah: '/assets/bismillah.webp',
+    poemForHim: '/assets/poem-for-him.webp',
+    poemForHer: '/assets/poem-for-her.webp',
+    pattern: '/assets/BG.webp',
+    signatureBottle: '/assets/signature-bottle.webp',
+    fragranceWorld: '/assets/fragrance-world.webp',
+  },
 };
 
-export const FRAGRANCE_DATA = {
-  flaconName: "ZÄFIZZY N° 1 — ÉLIXIR IMPÉRIAL",
-  edition: "Signature Edition — 100ml / 3.4 FL. OZ.",
-  concentration: "Extrait de Parfum (28% Concentration)",
-  conceptDescription: "An architectural balance of maritime brightness and profound midnight woods. Formulated to evoke the stillness of crystalline waters under a nocturnal Mediterranean sky.",
-  statusNote: "Concept nomenclature & specifications pending client brand sign-off.",
+export const PROFILE_COPY = {
+  headline: 'Elevating Fragrance Experiences Worldwide',
+  welcome:
+    "Welcome to ZAFIZZY, where the art of scent meets admirable quality. We carefully craft and manufacture a diverse range of fragrance oils with natural blending, catering to the connoisseur's palate with our High, Ultra-High, Premium, Ultra-Premium, and Absolute collections.",
+  formulasNote:
+    'We have more than 37,000 formulas — and this number continues to grow as we develop more formulas and expand our product range, In shaa Allah.',
+  manufacturingSummary:
+    'We manufacture five distinct quality tiers of fragrance products: High, Ultra-High, Premium, Ultra-Premium, and Absolute.',
+  invitationQuote:
+    'We invite you to experience the world of luxury fragrances with ZAFIZZY — where fragrance is a form of art and perfection.',
+  contactHeadline: 'Ready to Elevate Your Fragrance Offerings?',
+  contactBody:
+    "Ready to elevate your fragrance offerings or create a signature scent for your brand? Reach out to us at Mobile & WhatsApp +1 580 (786) 1786 and let's embark on a scented journey together.",
+  bulkNote:
+    'Bespoke formulations, private-label production, and custom bulk orders tailored to your brand tone and values.',
+};
+
+export const HOUSE_SPECIFICATIONS = {
+  edition: 'INDEPENDENT FORMULATION LAB · 37,000+ FORMULAS',
+  title: 'ZAFIZZY Perfumers & Perfumery',
+  subtitle: 'Natural Blending · Five Quality Tiers · Worldwide Export',
+  description:
+    'Founded in Pondicherry, South India, ZAFIZZY formulates, synthesizes, and manufactures fine fragrance oils and perfumes across Full Natural, Close to Full Natural, Enhanced Natural, and Alternative profiles — serving bespoke patrons and global fragrance houses alike.',
   details: [
-    { label: "Maceration", value: "180 Days in Amber Glass Carboys" },
-    { label: "Extraction", value: "Supercritical CO₂ & Cold Enfluerage" },
-    { label: "Artisan Atelier", value: "Grasse & Haute Mediterranean Basin" },
-    { label: "Sillage & Longevity", value: "Subtle, Intimate & 14+ Hours Longevity" },
+    { label: 'Formulation Library', value: '37,000+ Formulas & Growing' },
+    { label: 'In-House Blends', value: '130+ Exclusive Compositions' },
+    { label: 'Quality Collections', value: 'High · Ultra-High · Premium · Ultra-Premium · Absolute' },
+    { label: 'Manufacturing & MOQ', value: '5 kg Standard MOQ (Flexible for New Starters)' },
   ],
-  notesPyramid: {
-    top: {
-      title: "Top Notes",
-      phase: "0 — 20 Minutes",
-      theme: "The Luminous Awakening",
-      description: "Crisp, effervescent citrus and saline ocean mist that strike the senses with crystalline clarity.",
-      accords: [
-        { name: "Calabrian Bergamot", origin: "Southern Italy", note: "Sparkling, solar, crisp" },
-        { name: "Oceanic Sea Salt", origin: "Mediterranean Coast", note: "Saline, brisk, mineral" },
-        { name: "Pink Peppercorn", origin: "Madagascar", note: "Spicy, tingling, vibrant" }
-      ]
-    },
-  }
 };
 
-export const PHILOSOPHY_PILLARS = [
+// 5 "Why Choose ZAFIZZY?" pillars from ZAFIZZY Perfumery- Profile-2.pdf (Page 3)
+export const WHY_CHOOSE_PILLARS = [
   {
-    number: "01",
-    title: "Structural Purity",
-    subtitle: "Architectural Proportion",
-    description: "Every flacon is conceived as a piece of timeless sculpture. Clean vertical planes reflect natural light, while deep midnight hues capture the mysterious depths of nocturnal contemplation."
+    number: '01',
+    title: 'Exceptional Quality',
+    subtitle: 'Natural Blending Standards',
+    description:
+      'We adhere to the highest standards, ensuring our fragrance oils with natural blending meet the most discerning expectations.',
   },
   {
-    number: "02",
-    title: "Noble Terroir",
-    subtitle: "Rare Botanical Sourcing",
-    description: "We harvest only during dawn windows when natural essential oils are at peak potency. No synthetic shortcuts—only cold-pressed botanical essences of uncompromising distinction."
+    number: '02',
+    title: 'Global Reach',
+    subtitle: 'Worldwide Export',
+    description:
+      'Exporting our exquisite creations to customers worldwide, we bring the essence of luxury to every corner of the globe.',
   },
   {
-    number: "03",
-    title: "The Silent Sillage",
-    subtitle: "Intimate Presence",
-    description: "True luxury never screams for attention. ZÄFIZZY creates a private aura that lingers softly on the skin, leaving an indelible memory of elegance in every room you enter."
-  }
+    number: '03',
+    title: 'Customization',
+    subtitle: 'Bespoke Scent Creation',
+    description:
+      'Tailor your fragrance experience with our bespoke options, creating scents as unique as you are.',
+  },
+  {
+    number: '04',
+    title: 'Sustainable Luxury',
+    subtitle: 'Responsible Craft',
+    description:
+      "At ZAFIZZY, we're committed to sustainable practices, from sourcing premium ingredients to eco-conscious packaging. Our dedication to the environment is as strong as our commitment to excellence.",
+  },
+  {
+    number: '05',
+    title: 'International Presence',
+    subtitle: 'Trusted Worldwide',
+    description:
+      'With a strong presence in the global market, our fragrance oils have become synonymous with sophistication and quality. Join satisfied customers worldwide who have chosen ZAFIZZY for a first-rate olfactory journey.',
+  },
+];
+
+// 5 Signature Collections from ZAFIZZY Perfumery- Profile-2.pdf (Pages 1 & 2)
+export const SIGNATURE_COLLECTIONS = [
+  {
+    id: 'high-collection',
+    editionNumber: 'TIER 01',
+    name: 'High Collection',
+    subtitle: 'Refined Everyday Elegance',
+    tag: 'HIGH GRADE',
+    image: '/assets/signature-bottle.webp',
+    blendProfile: 'Natural Blending',
+    availability: 'Perfume & Oil Formats',
+    story:
+      'Unveil a world of captivating aromas meticulously crafted for those seeking refined elegance.',
+    highlights: ['Refined Elegance', 'Balanced Projection', 'Daily Wear'],
+    specs: [
+      { label: 'Grade', val: 'High Tier' },
+      { label: 'Blending', val: 'Natural Blend' },
+      { label: 'Reach', val: 'Global Dispatch' },
+    ],
+  },
+  {
+    id: 'ultra-high-collection',
+    editionNumber: 'TIER 02',
+    name: 'Ultra-High Collection',
+    subtitle: 'Extraordinary Depth & Presence',
+    tag: 'ULTRA-HIGH GRADE',
+    image: '/assets/signature-bottle.webp',
+    blendProfile: 'Enhanced Natural',
+    availability: 'Perfume & Oil Formats',
+    story:
+      'Elevate your olfactory senses with extraordinary fragrances that redefine luxury.',
+    highlights: ['Elevated Potency', 'Distinctive Character', 'Refined Sillage'],
+    specs: [
+      { label: 'Grade', val: 'Ultra-High Tier' },
+      { label: 'Blending', val: 'Natural Blend' },
+      { label: 'Reach', val: 'Global Dispatch' },
+    ],
+  },
+  {
+    id: 'premium-collection',
+    editionNumber: 'TIER 03',
+    name: 'Premium Collection',
+    subtitle: 'Sophistication & Allure',
+    tag: 'PREMIUM GRADE',
+    image: '/assets/signature-bottle.webp',
+    blendProfile: 'Enhanced Natural',
+    availability: 'Perfume & Oil Formats',
+    story:
+      'Experience the perfect blend of sophistication and allure in every drop.',
+    highlights: ['Signature Poise', 'Layered Accords', 'Lasting Trail'],
+    specs: [
+      { label: 'Grade', val: 'Premium Tier' },
+      { label: 'Blending', val: 'Natural Blend' },
+      { label: 'Reach', val: 'Global Dispatch' },
+    ],
+  },
+  {
+    id: 'ultra-premium-collection',
+    editionNumber: 'TIER 04',
+    name: 'Ultra-Premium Collection',
+    subtitle: 'Exclusive Curated Opulence',
+    tag: 'ULTRA-PREMIUM GRADE',
+    image: '/assets/signature-bottle.webp',
+    blendProfile: 'Pure & Enhanced Natural',
+    availability: 'Extrait, EDP & Attar',
+    story:
+      'Immerse yourself in opulence with our exclusive, carefully curated fragrances.',
+    highlights: ['Curated Opulence', 'Niche Character', 'Rich Dry-Down'],
+    specs: [
+      { label: 'Grade', val: 'Ultra-Premium' },
+      { label: 'Blending', val: 'Pure / Enhanced' },
+      { label: 'Reach', val: 'Global Dispatch' },
+    ],
+  },
+  {
+    id: 'absolute-collection',
+    editionNumber: 'TIER 05',
+    name: 'Absolute Collection',
+    subtitle: 'Epitome of Olfactory Excellence',
+    tag: 'ABSOLUTE GRADE',
+    image: '/assets/signature-bottle.webp',
+    blendProfile: 'Full Natural & Rare Absolutes',
+    availability: 'Bespoke & Reserve Editions',
+    story:
+      'Outstanding and timeless, our Absolute Collection embodies the epitome of olfactory excellence.',
+    highlights: ['Timeless Mastery', 'Rare Botanicals', 'Bespoke Option'],
+    specs: [
+      { label: 'Grade', val: 'Absolute Tier' },
+      { label: 'Blending', val: 'Full Natural' },
+      { label: 'Reach', val: 'Global Dispatch' },
+    ],
+  },
+];
+
+export const GLOBAL_PILLARS = [
+  {
+    eyebrow: 'GLOBAL REACH',
+    title: 'Worldwide Export',
+    description:
+      'Exporting our exquisite fragrance oils and perfumes to customers and partner brands across international markets.',
+  },
+  {
+    eyebrow: 'CUSTOMIZATION',
+    title: 'Bespoke & Private Label',
+    description:
+      'Tailored fragrance development, custom blending, and turnkey manufacturing aligned with your brand values and bulk needs.',
+  },
+  {
+    eyebrow: 'SUSTAINABLE LUXURY',
+    title: 'Eco-Conscious Craft',
+    description:
+      'Committed to responsible sourcing of natural botanicals and eco-conscious packaging without compromising olfactory excellence.',
+  },
 ];
 
 export const PATRON_REVIEWS = [
   {
     id: 1,
     rating: 5,
-    quote: "ZÄFIZZY N° 1 has redefined my concept of architectural perfumery. The transition from crystalline Calabrian bergamot into smoked cedarwood and saline ambergris is peerless.",
-    author: "Hélène de Montmirail",
-    title: "Haute Parfumerie Critic, Paris",
-    verified: "Patron Collector N° 084"
+    quote:
+      'Ordered 1 AL-ZAF after checking the note profile. The almond and roasted coffee opening settles into a really smooth vanilla-amber dry down that easily lasts my full workday without feeling overpowering.',
+    author: 'Riyaz Ahmed',
+    title: 'Fragrance Collector, Chennai',
+    verified: 'Verified Order · 1 AL-ZAF (50ml)',
   },
   {
     id: 2,
     rating: 5,
-    quote: "The crystalline flacon is a sculptural triumph on the dressing plinth. On skin, the blue Tuscan iris creates an aura that commands rooms with quiet, noble authority.",
-    author: "Kareem Al-Mansoor",
-    title: "Architect & Private Collector, Dubai",
-    verified: "Bespoke Commission N° 019"
+    quote:
+      'We sampled Vanilla Fervid and Sheikh Musk V1 for our boutique line. Batch consistency is reliable, the natural blending feels clean on skin, and confirming custom quantities over WhatsApp was quick.',
+    author: 'Marcus Tan',
+    title: 'Boutique Fragrance Buyer, Singapore',
+    verified: 'B2B Partner · Ultra-Premium Range',
   },
   {
     id: 3,
     rating: 5,
-    quote: "A masterclass in extraction purity. The supercritical distillation captures the living botanical without thermal fatigue. It remains on the pulse points from dawn till midnight.",
-    author: "Julian Vance",
-    title: "Olfactory Curator, London",
-    verified: "Atelier Salon Patron"
-  }
+    quote:
+      'Amber Al Shams 722-76 has the deep saffron and agarwood richness you normally only see in far pricier attars. Just a couple of drops hold comfortably until evening, and the shipment arrived securely packed.',
+    author: 'Farhana Siddiqui',
+    title: 'Private Patron, Dubai',
+    verified: 'Verified Order · Amber Al Shams (6ml)',
+  },
 ];
 
 export const GAZETTE_POSTS = [
   {
     id: 1,
-    tag: "ATELIER SCIENCE",
-    readTime: "4 MIN READ",
-    title: "The Architecture of Cold Extraction",
-    excerpt: "How supercritical fluid extraction preserves volatile monoterpenes and delicate esters from wild Mediterranean lavender.",
-    date: "OCTOBER 2026",
-    image: "/assets/fragrance-world.webp"
+    tag: 'FORMULATION CRAFT',
+    readTime: '3 MIN READ',
+    title: 'Inside Natural Blending & Oil Longevity',
+    excerpt:
+      'How Full Natural, Close to Full Natural, and Enhanced Natural oil compositions shape projection, skin warmth, and dry-down balance.',
+    date: 'ZAFIZZY JOURNAL',
+    image: '/assets/fragrance-world.webp',
   },
   {
     id: 2,
-    tag: "SCULPTURAL FLACON",
-    readTime: "3 MIN READ",
-    title: "Glace d'Eau: The Crystal Foundation",
-    excerpt: "The physics of crown optical glass (IOR 1.52) and the artisanal hand-beveling required to create the suspended liquid chamber.",
-    date: "SEPTEMBER 2026",
-    image: "/assets/signature-bottle.webp"
+    tag: 'QUALITY TIERS',
+    readTime: '4 MIN READ',
+    title: 'From High to Absolute: Five Grades Explained',
+    excerpt:
+      'Understanding the five signature collection grades we manufacture—from daily elegance to rare bespoke absolutes.',
+    date: 'ZAFIZZY JOURNAL',
+    image: '/assets/signature-bottle.webp',
   },
   {
     id: 3,
-    tag: "NOCTURNAL HARVEST",
-    readTime: "5 MIN READ",
-    title: "The Dawn Dew Window in Grasse",
-    excerpt: "Why our blue iris concrete and Provence blossoms are picked solely during the 90 minutes before solar vaporization.",
-    date: "AUGUST 2026",
-    image: "/assets/fragrance-world.webp"
-  }
-];
-
-export const PERFUME_EDITIONS = [
-  {
-    id: "edition-1",
-    editionNumber: "EDITION N° 01",
-    name: "ZÄFIZZY N° 1 — ÉLIXIR IMPÉRIAL",
-    subtitle: "The Signature Extrait",
-    tag: "SIGNATURE FLACON",
-    image: "/assets/signature-bottle.webp",
-    concentration: "28% Extrait de Parfum",
-    volume: "100 ML / 3.4 FL. OZ.",
-    colorTheme: "Midnight Navy & Crystal",
-    liquidTone: "Aged Bourbon Amber-Brown",
-    story: "An architectural balance of maritime brightness and profound midnight woods. Formulated to evoke the crystalline stillness of Mediterranean waters under a nocturnal sky.",
-    accords: ["Calabrian Bergamot", "Tuscan Iris", "Smoked Cedarwood", "Oceanic Ambergris"],
-    specs: [
-      { label: "Maceration", val: "180 Days in Amber Glass" },
-      { label: "Extraction", val: "Supercritical CO₂" },
-      { label: "Longevity", val: "14+ Hours Sillage" },
-    ],
-  },
-  {
-    id: "edition-2",
-    editionNumber: "EDITION N° 02",
-    name: "ZÄFIZZY N° 2 — NOCTURNE AMBRÉ",
-    subtitle: "Aged Bourbon & Smoked Labdanum",
-    tag: "HAUTE BOISÉE",
-    image: "/assets/signature-bottle.webp",
-    concentration: "30% Extrait de Parfum",
-    volume: "100 ML / 3.4 FL. OZ.",
-    colorTheme: "Warm Roasted Mahogany",
-    liquidTone: "Cognac Amber-Brown",
-    story: "A nocturnal exploration of dark roasted oak barrels, sweet tobacco leaf, and golden amber resins. Warm, intoxicating, and draped in the quiet luxury of aged alcohol.",
-    accords: ["Bourbon Accord", "Honeyed Labdanum", "Cuban Tobacco", "Madagascar Vanilla"],
-    specs: [
-      { label: "Maceration", val: "240 Days French Oak" },
-      { label: "Extraction", val: "Cold Fractional Enfluerage" },
-      { label: "Longevity", val: "18+ Hours Sillage" },
-    ],
-  },
-  {
-    id: "edition-3",
-    editionNumber: "EDITION N° 03",
-    name: "ZÄFIZZY N° 3 — CÉLESTE BLANC",
-    subtitle: "Crystalline Aldehydes & White Suede",
-    tag: "MINERAL FLORAL",
-    image: "/assets/signature-bottle.webp",
-    concentration: "26% Extrait de Parfum",
-    volume: "100 ML / 3.4 FL. OZ.",
-    colorTheme: "Luminous Platinum Silver",
-    liquidTone: "Translucent Golden Champagne",
-    story: "Crisp mountain wind colliding with saline sea-spray and silvered iris. Pure, architectural, and effortlessly commanding in its quiet crystalline clarity.",
-    accords: ["Sparkling Aldehydes", "French Peony", "White Orris Suede", "Cashmeran Mineral"],
-    specs: [
-      { label: "Maceration", val: "150 Days Glacial Chilled" },
-      { label: "Extraction", val: "Ultrasonic Acoustic Distillation" },
-      { label: "Longevity", val: "12+ Hours Sillage" },
-    ],
+    tag: 'PRIVATE LABEL',
+    readTime: '3 MIN READ',
+    title: 'Bespoke & Turnkey Fragrance Manufacturing',
+    excerpt:
+      'How independent perfumers and emerging brands collaborate with our Pondicherry formulation lab from 5 kg MOQ upward.',
+    date: 'ZAFIZZY JOURNAL',
+    image: '/assets/fragrance-world.webp',
   },
 ];

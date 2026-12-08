@@ -8,7 +8,7 @@ import React, { useState, useRef, useCallback, useEffect } from 'react';
 const MIN = 8;
 const MAX = 92;
 
-export default function PoemDuoComparison({ onOpenConcierge }) {
+export default function PoemDuoComparison() {
   const [pos, setPos] = useState(50);
   const [isDragging, setIsDragging] = useState(false);
   const stageRef = useRef(null);
@@ -36,7 +36,9 @@ export default function PoemDuoComparison({ onOpenConcierge }) {
     e.currentTarget.setPointerCapture(e.pointerId);
     moveTo(e.clientY);
   };
-  const onPointerMove = (e) => { if (isDragging) moveTo(e.clientY); };
+  const onPointerMove = (e) => {
+    if (isDragging) moveTo(e.clientY);
+  };
   const onPointerUp = () => setIsDragging(false);
 
   const onKeyDown = (e) => {
@@ -44,9 +46,9 @@ export default function PoemDuoComparison({ onOpenConcierge }) {
     if (e.key === 'ArrowRight' || e.key === 'ArrowDown') setPos((p) => clamp(p + 4));
   };
 
-  const inquire = (edition) => (e) => {
+  const goCollection = (route) => (e) => {
     e.stopPropagation();
-    if (onOpenConcierge) onOpenConcierge(edition);
+    window.location.hash = route;
   };
 
   const bottleBase = {
@@ -95,7 +97,7 @@ export default function PoemDuoComparison({ onOpenConcierge }) {
             <div className="flex items-center gap-2.5 mb-2 sm:mb-3">
               <span className="w-8 sm:w-10 h-[1.5px] bg-navy-950/70" />
               <span className="text-[10px] sm:text-xs tracking-widest-xl sm:tracking-widest-2xl uppercase text-navy-950 font-semibold font-mono">
-                03.5 // ATELIER DUALITY
+                03 // FOR HIM &amp; FOR HER
               </span>
             </div>
             <h2 className="font-serif text-2xl sm:text-4xl md:text-5xl text-navy-950 font-normal leading-tight">
@@ -122,7 +124,6 @@ export default function PoemDuoComparison({ onOpenConcierge }) {
           className="relative w-full max-w-[1000px] mx-auto aspect-video min-h-[360px] overflow-hidden rounded-[6px] select-none bg-black focus:outline-none focus-visible:ring-2 focus-visible:ring-navy-950"
           style={{ containerType: 'size', touchAction: 'none', cursor: 'ns-resize' }}
         >
-          {/* gold frame */}
           <div
             className="absolute pointer-events-none"
             style={{ inset: 10, border: '1px solid rgba(201,162,77,.7)', zIndex: 4 }}
@@ -140,8 +141,14 @@ export default function PoemDuoComparison({ onOpenConcierge }) {
               draggable={false}
               style={{ ...bottleBase, filter: 'drop-shadow(0 0 10px rgba(70,40,10,.45))' }}
             />
-            <span style={{ ...tagBase, left: 28, top: 30, color: '#efe2c6' }}>Remembered in the dark.</span>
-            <button type="button" onClick={inquire('Perfume For Him')} style={{ ...btnBase, left: 28, top: 72 }}>
+            <span style={{ ...tagBase, left: 28, top: 30, color: '#efe2c6' }}>
+              Remembered in the dark.
+            </span>
+            <button
+              type="button"
+              onClick={goCollection('#/collection/him')}
+              style={{ ...btnBase, left: 28, top: 72 }}
+            >
               SHOP PERFUME FOR HIM
             </button>
           </div>
@@ -166,16 +173,17 @@ export default function PoemDuoComparison({ onOpenConcierge }) {
             </span>
             <button
               type="button"
-              onClick={inquire('Perfume For Her')}
+              onClick={goCollection('#/collection/her')}
               style={{ ...btnBase, right: 28, bottom: 26, background: '#e8b35c' }}
             >
               SHOP PERFUME FOR HER
             </button>
           </div>
 
-          {/* hint */}
           <div
-            className={`absolute top-3.5 left-1/2 -translate-x-1/2 z-[3] pointer-events-none transition-opacity duration-500 ${isDragging ? 'opacity-0' : 'opacity-100'}`}
+            className={`absolute top-3.5 left-1/2 -translate-x-1/2 z-[3] pointer-events-none transition-opacity duration-500 ${
+              isDragging ? 'opacity-0' : 'opacity-100'
+            }`}
           >
             <span
               className="font-sans"
@@ -188,11 +196,10 @@ export default function PoemDuoComparison({ onOpenConcierge }) {
                 color: '#fff',
               }}
             >
-              ↕ DRAG TO REVEAL HIM & HER
+              ↕ DRAG TO REVEAL HIM &amp; HER
             </span>
           </div>
 
-          {/* divider + knob */}
           <div
             className="absolute pointer-events-none"
             style={{ top: `${pos}%`, left: 10, right: 10, height: 2, background: '#fff', zIndex: 2 }}

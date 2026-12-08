@@ -1,10 +1,13 @@
 import React, { useLayoutEffect, useState } from 'react';
-import { Ellipsis, X, ShieldCheck } from 'lucide-react';
+import { Ellipsis, X, MessageCircle, ShoppingBag } from 'lucide-react';
 import { BRAND_IDENTITY } from '../data/brandData';
+import { useCart } from '../context/CartContext';
+import CurrencySelector from './CurrencySelector';
 
-export default function Navbar({ isHome, onOpenAudit, onOpenConcierge }) {
+export default function Navbar({ isHome, onOpenConcierge }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [heroActive, setHeroActive] = useState(isHome);
+  const { itemCount, openCart } = useCart();
 
   useLayoutEffect(() => {
     const updateHeroActive = () => {
@@ -22,25 +25,24 @@ export default function Navbar({ isHome, onOpenAudit, onOpenConcierge }) {
   }, [isHome]);
 
   const transparent = isHome && heroActive && !mobileMenuOpen;
-  // Home · Collection (For Him / For Her / For Both) · Contact · About Us
   const navLinks = [
-    { label: "Home", href: "#top" },
+    { label: 'Home', href: '#top' },
     {
-      label: "Collection",
+      label: 'Collection',
       children: [
-        { label: "For Him", route: "#/collection/him" },
-        { label: "For Her", route: "#/collection/her" },
-        { label: "For Both", route: "#/collection/both" },
+        { label: 'For Him', route: '#/collection/him' },
+        { label: 'For Her', route: '#/collection/her' },
+        { label: 'For Both', route: '#/collection/both' },
       ],
     },
-    { label: "Contact", action: "contact" },
-    { label: "About Us", route: "#/about" },
+    { label: 'Contact', action: 'contact' },
+    { label: 'About Us', route: '#/about' },
   ];
 
   const handleNavClick = (e, link) => {
     e.preventDefault();
     setMobileMenuOpen(false);
-    if (link.action === "contact") {
+    if (link.action === 'contact') {
       if (onOpenConcierge) onOpenConcierge();
       return;
     }
@@ -48,17 +50,16 @@ export default function Navbar({ isHome, onOpenAudit, onOpenConcierge }) {
       window.location.hash = link.route;
       return;
     }
-    // Home / About Us: if we're on the products page, go back to the home page first.
-    const onProducts = window.location.hash.startsWith('#/');
+    const onSubRoute = window.location.hash.startsWith('#/');
     const go = () => {
-      if (link.href === "#top") {
+      if (link.href === '#top') {
         window.scrollTo({ top: 0, behavior: 'smooth' });
         return;
       }
       const target = document.querySelector(link.href);
       if (target) target.scrollIntoView({ behavior: 'smooth' });
     };
-    if (onProducts) {
+    if (onSubRoute) {
       history.pushState(null, '', window.location.pathname + window.location.search);
       window.dispatchEvent(new HashChangeEvent('hashchange'));
       setTimeout(go, 150);
@@ -78,32 +79,70 @@ export default function Navbar({ isHome, onOpenAudit, onOpenConcierge }) {
           {/* Brand identity */}
           <a
             href="#"
-            className={`justify-self-start group focus:outline-none focus-visible:ring-2 ${transparent ? 'focus-visible:ring-white' : 'focus-visible:ring-navy-900'}`}
+            className={`justify-self-start group focus:outline-none focus-visible:ring-2 ${
+              transparent ? 'focus-visible:ring-white' : 'focus-visible:ring-navy-900'
+            }`}
             aria-label="ZÄFIZZY Home"
           >
             <img
               src={BRAND_IDENTITY.assets.logo}
               alt="ZÄFIZZY Perfumers & Perfumery"
-              className={`h-7 sm:h-9 md:h-11 w-auto object-contain transition-transform duration-300 group-hover:scale-105 ${transparent ? 'brightness-0 invert' : ''}`}
+              className={`h-7 sm:h-9 md:h-11 w-auto object-contain transition-transform duration-300 group-hover:scale-105 ${
+                transparent ? 'brightness-0 invert' : ''
+              }`}
             />
           </a>
 
           <img
             src={BRAND_IDENTITY.assets.bismillah}
             alt="Bismillah ir-Rahman ir-Rahim"
-            className={`w-[56vw] max-w-[340px] h-auto object-contain ${transparent ? 'brightness-0 invert' : ''}`}
+            className={`w-[38vw] sm:w-[44vw] max-w-[300px] h-auto object-contain ${
+              transparent ? 'brightness-0 invert' : ''
+            }`}
           />
 
-          {/* Navigation menu */}
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className={`justify-self-end min-h-[44px] min-w-[44px] flex items-center justify-center p-2 focus:outline-none ${transparent ? 'text-white' : 'text-black'}`}
-            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            aria-expanded={mobileMenuOpen}
-            aria-controls="navigation-drawer"
-          >
-            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Ellipsis className="w-6 h-6" />}
-          </button>
+          {/* Currency, Cart & Navigation Menu */}
+          <div className="justify-self-end flex items-center gap-0.5 sm:gap-2">
+            <div className="hidden md:block">
+              <CurrencySelector transparent={transparent} compact />
+            </div>
+
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                openCart();
+              }}
+              aria-label={`Open order cart (${itemCount} items)`}
+              className={`relative min-h-[44px] min-w-[40px] sm:min-w-[44px] flex items-center justify-center p-1.5 sm:p-2 focus:outline-none ${
+                transparent ? 'text-white' : 'text-black'
+              }`}
+            >
+              <ShoppingBag className="w-5 h-5" />
+              {itemCount > 0 && (
+                <span
+                  className={`absolute top-1.5 right-0.5 sm:right-1 min-w-[16px] h-4 px-1 rounded-full text-[9px] font-mono font-bold flex items-center justify-center ${
+                    transparent ? 'bg-white text-navy-950' : 'bg-navy-950 text-white'
+                  }`}
+                >
+                  {itemCount}
+                </span>
+              )}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className={`min-h-[44px] min-w-[40px] sm:min-w-[44px] flex items-center justify-center p-1.5 sm:p-2 focus:outline-none ${
+                transparent ? 'text-white' : 'text-black'
+              }`}
+              aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={mobileMenuOpen}
+              aria-controls="navigation-drawer"
+            >
+              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Ellipsis className="w-6 h-6" />}
+            </button>
+          </div>
         </div>
       </header>
 
@@ -116,7 +155,7 @@ export default function Navbar({ isHome, onOpenAudit, onOpenConcierge }) {
         onClick={() => setMobileMenuOpen(false)}
       >
         <div
-          className={`fixed top-0 right-0 w-5/6 max-w-sm h-full bg-gradient-to-b from-white/70 to-white/45 backdrop-blur-2xl backdrop-saturate-150 border-l border-white/60 shadow-[0_8px_40px_rgba(10,22,43,0.25),inset_1px_0_0_rgba(255,255,255,0.8)] p-6 sm:p-8 flex flex-col justify-between overflow-y-auto transition-transform duration-300 ${
+          className={`fixed top-0 right-0 w-5/6 max-w-sm h-full bg-gradient-to-b from-white/85 to-white/65 backdrop-blur-2xl backdrop-saturate-150 border-l border-white/60 shadow-[0_8px_40px_rgba(10,22,43,0.25),inset_1px_0_0_rgba(255,255,255,0.8)] p-6 sm:p-8 flex flex-col justify-between overflow-y-auto transition-transform duration-300 ${
             mobileMenuOpen ? 'translate-x-0' : 'translate-x-full'
           }`}
           onClick={(e) => e.stopPropagation()}
@@ -131,6 +170,7 @@ export default function Navbar({ isHome, onOpenAudit, onOpenConcierge }) {
                 />
               </div>
               <button
+                type="button"
                 onClick={() => setMobileMenuOpen(false)}
                 className="min-h-[44px] min-w-[44px] flex items-center justify-center p-1 text-black"
                 aria-label="Close menu"
@@ -139,7 +179,14 @@ export default function Navbar({ isHome, onOpenAudit, onOpenConcierge }) {
               </button>
             </div>
 
-            <nav className="mt-8 flex flex-col gap-6" aria-label="Main navigation">
+            <div className="mt-5 pb-4 border-b border-black/10 flex items-center justify-between gap-2">
+              <span className="text-[10px] font-mono uppercase tracking-widest text-black/70">
+                Currency
+              </span>
+              <CurrencySelector compact />
+            </div>
+
+            <nav className="mt-6 flex flex-col gap-6" aria-label="Main navigation">
               {navLinks.map((link) =>
                 link.children ? (
                   <div key={link.label} className="border-b border-black/10">
@@ -174,25 +221,27 @@ export default function Navbar({ isHome, onOpenAudit, onOpenConcierge }) {
           </div>
 
           <div className="space-y-3 pt-6 border-t border-black/10">
-            <button
-              onClick={() => {
-                setMobileMenuOpen(false);
-                onOpenAudit();
-              }}
+            <a
+              href={BRAND_IDENTITY.contact.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMobileMenuOpen(false)}
               className="w-full py-3 text-xs uppercase tracking-widest border border-black/30 text-black flex items-center justify-center gap-2"
             >
-              <ShieldCheck className="w-4 h-4" />
-              Brand & 3D Specs
-            </button>
+              <MessageCircle className="w-4 h-4" />
+              WhatsApp Direct
+            </a>
 
             <button
+              type="button"
               onClick={() => {
                 setMobileMenuOpen(false);
-                onOpenConcierge();
+                openCart();
               }}
               className="w-full py-3 text-xs uppercase tracking-widest bg-navy-900 text-white flex items-center justify-center gap-2"
             >
-              Private Atelier Inquiry
+              <ShoppingBag className="w-4 h-4" />
+              Order Cart ({itemCount})
             </button>
           </div>
         </div>

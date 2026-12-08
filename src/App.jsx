@@ -8,26 +8,26 @@ import SignatureFragrance from './components/SignatureFragrance';
 import PoemDuoComparison from './components/PoemDuoComparison';
 import FragranceWorld from './components/FragranceWorld';
 import PatronReviews from './components/PatronReviews';
-import AtelierGazette from './components/AtelierGazette';
 import AtelierConsultationBanner from './components/AtelierConsultationBanner';
 import ClosingBrandStatement from './components/ClosingBrandStatement';
 import ProductsPage from './components/ProductsPage';
 import AboutPage from './components/AboutPage';
-import { BRAND_IDENTITY } from './data/brandData';
+import { CurrencyProvider } from './context/CurrencyContext';
+import { CartProvider, useCart } from './context/CartContext';
 
-// Modals remain lazy loaded on interaction
-const ConciergeDrawer = lazy(() => import('./components/ConciergeDrawer'));
-const BrandAuditModal = lazy(() => import('./components/BrandAuditModal'));
+const OrderDrawer = lazy(() => import('./components/OrderDrawer'));
 
-// Tiny hash router: "#/collection/him|her|both" shows the products page, anything else is the home narrative.
+// Tiny hash router: "#/collection/him|her|both" shows the products page, "#/about" shows About, anything else is Home.
 const parseRoute = () => {
   if (window.location.hash === '#/about') return 'about';
   const m = window.location.hash.match(/^#\/collection(?:\/(him|her|both))?/);
-  return m ? (m[1] || 'both') : null;
+  return m ? m[1] || 'both' : null;
 };
 
-export default function App() {
+function AppShell() {
   const [audience, setAudience] = useState(parseRoute);
+  const { drawerOpen, openInquiry } = useCart();
+
   useEffect(() => {
     const onHash = () => {
       setAudience(parseRoute());
@@ -37,23 +37,11 @@ export default function App() {
     return () => window.removeEventListener('hashchange', onHash);
   }, []);
 
-  const [auditOpen, setAuditOpen] = useState(false);
-  const [conciergeOpen, setConciergeOpen] = useState(false);
-  const handleInspectNotes = () => {
-    const el = document.getElementById('experience');
-    if (el) {
-      // Scroll to Scene 3 (approx 50% through the 3D scroll experience)
-      const top = el.offsetTop + el.offsetHeight * 0.48;
-      window.scrollTo({ top, behavior: 'smooth' });
-    }
-  };
-
   return (
     <div className="relative min-h-screen text-navy-900 selection:bg-navy-900 selection:text-white flex flex-col font-sans">
-      {/* Brief branded splash while the page settles */}
       <BrandPreloader />
 
-      {/* Fixed Site Background (BG.webp) — Stays completely fixed while scrolling */}
+      {/* Fixed Site Background (BG.webp) */}
       <div
         className="fixed inset-0 w-full h-full pointer-events-none bg-cover bg-center bg-no-repeat z-0 transform-gpu"
         style={{
@@ -63,83 +51,58 @@ export default function App() {
         aria-hidden="true"
       />
 
-      {/* Refined Navigation Bar */}
       <Navbar
         isHome={!audience}
-        onOpenAudit={() => setAuditOpen(true)}
-        onOpenConcierge={() => setConciergeOpen(true)}
+        onOpenConcierge={(topic) => openInquiry(topic)}
       />
 
       {audience ? (
         <main id="main-content" className="relative z-10 flex-grow">
           {audience === 'about' ? (
-            <AboutPage onOpenConcierge={() => setConciergeOpen(true)} />
+            <AboutPage onOpenConcierge={(topic) => openInquiry(topic)} />
           ) : (
-            <ProductsPage audience={audience} onOpenConcierge={() => setConciergeOpen(true)} />
+            <ProductsPage audience={audience} />
           )}
         </main>
       ) : (
-      <main id="main-content" className="relative z-10 flex-grow">
-        
-        {/* 1. Master Real-Time 3D Scroll-Driven Storytelling Experience */}
-        <section id="experience" className="relative w-full">
-          <PerfumeExperience
-            onOpenAudit={() => setAuditOpen(true)}
-            onOpenConcierge={() => setConciergeOpen(true)}
-          />
-        </section>
+        <main id="main-content" className="relative z-10 flex-grow">
+          <section id="experience" className="relative w-full">
+            <PerfumeExperience />
+          </section>
 
-        {/* 2. Brand Philosophy Manifesto */}
-        <BrandPhilosophy />
+          <BrandPhilosophy />
 
-        {/* 2.5 Curated Perfume Collection — Scroll-Driven Card Transition (Left to Right) */}
-        <PerfumeCollectionShowcase />
+          <PerfumeCollectionShowcase />
 
-        {/* 3. The Signature Flacon Technical Dossier & Atelier Metrics */}
-        <SignatureFragrance onInspectNotes={handleInspectNotes} />
+          <SignatureFragrance />
 
-        {/* 3.5 The Poem Collection — Dual Olfactory Masterworks (For Him & For Her Drag Slider) */}
-        <PoemDuoComparison onOpenConcierge={() => setConciergeOpen(true)} />
+          <PoemDuoComparison />
 
-        {/* 4. The Fragrance World: Atmospheric Terroir & Window Parallax */}
-        <FragranceWorld />
+          <FragranceWorld />
 
-        {/* 5. Curated Patron Reviews & International Collector Quotes */}
-        <PatronReviews />
+          <PatronReviews />
 
-        {/* 6. Atelier Gazette: Dispatches and Science of Haute Parfumerie */}
-        <AtelierGazette />
-
-        {/* 7. Private Olfactory Consultation & Bespoke Commissioning Banner */}
-        <AtelierConsultationBanner onOpenConcierge={() => setConciergeOpen(true)} />
-      </main>
+          <AtelierConsultationBanner onOpenConcierge={(topic) => openInquiry(topic)} />
+        </main>
       )}
 
-      {/* 8. Closing Brand Statement & Editorial Footer */}
-      <ClosingBrandStatement
-        onOpenAudit={() => setAuditOpen(true)}
-        onOpenConcierge={() => setConciergeOpen(true)}
-      />
+      <ClosingBrandStatement onOpenConcierge={(topic) => openInquiry(topic)} />
 
-      {/* Client Concierge & Inquiries Drawer (Lazy loaded on interaction) */}
-      {conciergeOpen && (
+      {drawerOpen && (
         <Suspense fallback={null}>
-          <ConciergeDrawer
-            isOpen={conciergeOpen}
-            onClose={() => setConciergeOpen(false)}
-          />
-        </Suspense>
-      )}
-
-      {/* Art Direction & 3D Technical Audit Modal (Lazy loaded on interaction) */}
-      {auditOpen && (
-        <Suspense fallback={null}>
-          <BrandAuditModal
-            isOpen={auditOpen}
-            onClose={() => setAuditOpen(false)}
-          />
+          <OrderDrawer />
         </Suspense>
       )}
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <CurrencyProvider>
+      <CartProvider>
+        <AppShell />
+      </CartProvider>
+    </CurrencyProvider>
   );
 }
