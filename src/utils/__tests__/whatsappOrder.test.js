@@ -46,13 +46,13 @@ describe('whatsappOrder utilities', () => {
       currencyName: 'Singapore Dollar',
       items: [
         {
-          name: '1 AL-ZAF',
+          name: 'AL-ZAF',
           variantLabel: 'Perfume - 50ml',
           qty: 1,
           unitPrice: 38.24,
         },
         {
-          name: '1 AL-ZAF',
+          name: 'AL-ZAF',
           variantLabel: 'Perfume Oil - 6ml',
           qty: 2,
           unitPrice: 8.32,
@@ -69,8 +69,8 @@ describe('whatsappOrder utilities', () => {
     });
 
     expect(msg).toContain('Hello ZAFIZZY Perfumers & Perfumery 👋');
-    expect(msg).toContain('1. 1 AL-ZAF (Perfume - 50ml)\n   Qty: 1\n   Unit Price (SGD): S$38.24\n   Line Total: S$38.24');
-    expect(msg).toContain('2. 1 AL-ZAF (Perfume Oil - 6ml)\n   Qty: 2\n   Unit Price (SGD): S$8.32\n   Line Total: S$16.64');
+    expect(msg).toContain('1. AL-ZAF (Perfume - 50ml)\n   Qty: 1\n   Unit Price (SGD): S$38.24\n   Line Total: S$38.24');
+    expect(msg).toContain('2. AL-ZAF (Perfume Oil - 6ml)\n   Qty: 2\n   Unit Price (SGD): S$8.32\n   Line Total: S$16.64');
     expect(msg).toContain('* Currency: SGD (Singapore Dollar)');
     expect(msg).toContain('* Total Amount: S$54.88');
     expect(msg).toContain(

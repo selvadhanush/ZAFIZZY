@@ -9,7 +9,7 @@ import {
 
 const sampleProduct = {
   id: 'al-zaf',
-  name: '1 AL-ZAF',
+  name: 'AL-ZAF',
   image: '/products/al-zaf-mellow.webp',
 };
 const variant50 = { id: 'perfume-50ml', label: 'Perfume - 50ml', basePriceInr: 2400 };

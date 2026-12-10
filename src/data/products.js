@@ -21,7 +21,7 @@ const ATTAR_VARIANTS = [
 export const PRODUCTS = [
   {
     id: 'al-zaf',
-    name: '1 AL-ZAF',
+    name: 'AL-ZAF',
     byline: 'by ZAFIZZY Perfumers & Perfumery',
     blend: 'Enhanced Natural Blend',
     qualityTier: 'Ultra-Premium',
@@ -29,7 +29,7 @@ export const PRODUCTS = [
     image: IMG,
     variants: EXTRAIT_SPRAY_VARIANTS,
     description:
-      'A captivating composition of refined contrasts, 1 AL-ZAF opens with the sophisticated bitterness of almond, leading into a luminous floral heart of jasmine and creamy white flora, enriched by the deep, roasted character of coffee and velvety cocoa. As the fragrance settles, tonka bean and smooth vanilla lend warmth, sweetness and sensual depth, while a soft amber accord leaves an elegant, enveloping trail. Luxurious, distinctive and confidently sensual, 1 AL-ZAF is crafted for the discerning wearer who appreciates the artistry of ultra-premium niche perfumery.',
+      'A captivating composition of refined contrasts, AL-ZAF opens with the sophisticated bitterness of almond, leading into a luminous floral heart of jasmine and creamy white flora, enriched by the deep, roasted character of coffee and velvety cocoa. As the fragrance settles, tonka bean and smooth vanilla lend warmth, sweetness and sensual depth, while a soft amber accord leaves an elegant, enveloping trail. Luxurious, distinctive and confidently sensual, AL-ZAF is crafted for the discerning wearer who appreciates the artistry of ultra-premium niche perfumery.',
     profile: {
       olfactive: 'Sensual | Creamy | Warm | Sophisticated | Luxurious',
       type: 'Arabic French',

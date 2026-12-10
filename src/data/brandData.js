@@ -224,10 +224,10 @@ export const PATRON_REVIEWS = [
     id: 1,
     rating: 5,
     quote:
-      'Ordered 1 AL-ZAF after checking the note profile. The almond and roasted coffee opening settles into a really smooth vanilla-amber dry down that easily lasts my full workday without feeling overpowering.',
+      'Ordered AL-ZAF after checking the note profile. The almond and roasted coffee opening settles into a really smooth vanilla-amber dry down that easily lasts my full workday without feeling overpowering.',
     author: 'Riyaz Ahmed',
     title: 'Fragrance Collector, Chennai',
-    verified: 'Verified Order · 1 AL-ZAF (50ml)',
+    verified: 'Verified Order · AL-ZAF (50ml)',
   },
   {
     id: 2,
