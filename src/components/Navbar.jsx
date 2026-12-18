@@ -7,24 +7,34 @@ import CurrencySelector from './CurrencySelector';
 export default function Navbar({ isHome, onOpenConcierge }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [heroActive, setHeroActive] = useState(isHome);
+  const [darkSectionActive, setDarkSectionActive] = useState(false);
   const { itemCount, openCart } = useCart();
 
   useLayoutEffect(() => {
-    const updateHeroActive = () => {
+    const updateNavbarTone = () => {
       const hero = document.getElementById('experience');
+      const world = document.getElementById('world');
+      const navSampleY = 32;
       // Match the hero ScrollTrigger's end: 'bottom bottom'.
       setHeroActive(Boolean(isHome && hero && hero.getBoundingClientRect().bottom > window.innerHeight));
+      if (isHome && world) {
+        const wr = world.getBoundingClientRect();
+        setDarkSectionActive(wr.top <= navSampleY && wr.bottom >= navSampleY);
+      } else {
+        setDarkSectionActive(false);
+      }
     };
-    window.addEventListener('scroll', updateHeroActive, { passive: true });
-    window.addEventListener('resize', updateHeroActive);
-    updateHeroActive();
+    window.addEventListener('scroll', updateNavbarTone, { passive: true });
+    window.addEventListener('resize', updateNavbarTone);
+    updateNavbarTone();
     return () => {
-      window.removeEventListener('scroll', updateHeroActive);
-      window.removeEventListener('resize', updateHeroActive);
+      window.removeEventListener('scroll', updateNavbarTone);
+      window.removeEventListener('resize', updateNavbarTone);
     };
   }, [isHome]);
 
   const transparent = isHome && heroActive && !mobileMenuOpen;
+  const lightInk = (transparent || (darkSectionActive && !mobileMenuOpen));
   const navLinks = [
     { label: 'Home', href: '#top' },
     {
@@ -74,6 +84,8 @@ export default function Navbar({ isHome, onOpenConcierge }) {
         className={`fixed top-0 left-0 w-full z-50 border-b py-3 transition-colors duration-300 ${
           transparent
             ? 'bg-transparent border-transparent shadow-none'
+            : darkSectionActive && !mobileMenuOpen
+            ? 'bg-navy-950/35 backdrop-blur-md border-white/15 shadow-sm'
             : 'bg-white/30 backdrop-blur-md border-black/10 shadow-sm'
         }`}
       >
@@ -82,7 +94,7 @@ export default function Navbar({ isHome, onOpenConcierge }) {
           <a
             href="#"
             className={`justify-self-start group focus:outline-none focus-visible:ring-2 ${
-              transparent ? 'focus-visible:ring-white' : 'focus-visible:ring-navy-900'
+              lightInk ? 'focus-visible:ring-white' : 'focus-visible:ring-navy-900'
             }`}
             aria-label="ZÄFIZZY Home"
           >
@@ -90,7 +102,9 @@ export default function Navbar({ isHome, onOpenConcierge }) {
               src={BRAND_IDENTITY.assets.logo}
               alt="ZÄFIZZY Perfumers & Perfumery"
               className={`h-7 sm:h-9 md:h-11 w-auto object-contain transition-transform duration-300 group-hover:scale-105 ${
-                transparent ? 'brightness-0 invert' : ''
+                lightInk
+                  ? 'brightness-0 invert drop-shadow-[0_1px_4px_rgba(0,0,0,0.45)]'
+                  : 'drop-shadow-[0_1px_6px_rgba(255,255,255,0.9)]'
               }`}
             />
           </a>
@@ -99,14 +113,16 @@ export default function Navbar({ isHome, onOpenConcierge }) {
             src={BRAND_IDENTITY.assets.bismillah}
             alt="Bismillah ir-Rahman ir-Rahim"
             className={`w-[38vw] sm:w-[44vw] max-w-[300px] h-auto object-contain ${
-              transparent ? 'brightness-0 invert' : ''
+              lightInk
+                ? 'brightness-0 invert drop-shadow-[0_1px_4px_rgba(0,0,0,0.45)]'
+                : 'drop-shadow-[0_1px_6px_rgba(255,255,255,0.9)]'
             }`}
           />
 
           {/* Currency, Cart & Navigation Menu */}
           <div className="justify-self-end flex items-center gap-0.5 sm:gap-2">
             <div className="hidden md:block">
-              <CurrencySelector transparent={transparent} compact />
+              <CurrencySelector transparent={lightInk} compact />
             </div>
 
             <button
@@ -117,14 +133,16 @@ export default function Navbar({ isHome, onOpenConcierge }) {
               }}
               aria-label={`Open order cart (${itemCount} items)`}
               className={`relative min-h-[44px] min-w-[40px] sm:min-w-[44px] flex items-center justify-center p-1.5 sm:p-2 focus:outline-none ${
-                transparent ? 'text-white' : 'text-black'
+                lightInk
+                  ? 'text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.5)]'
+                  : 'text-black drop-shadow-[0_1px_4px_rgba(255,255,255,0.9)]'
               }`}
             >
               <ShoppingBag className="w-5 h-5" />
               {itemCount > 0 && (
                 <span
                   className={`absolute top-1.5 right-0.5 sm:right-1 min-w-[16px] h-4 px-1 rounded-full text-[9px] font-mono font-bold flex items-center justify-center ${
-                    transparent ? 'bg-white text-navy-950' : 'bg-navy-950 text-white'
+                    lightInk ? 'bg-white text-navy-950' : 'bg-navy-950 text-white'
                   }`}
                 >
                   {itemCount}
@@ -136,7 +154,9 @@ export default function Navbar({ isHome, onOpenConcierge }) {
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className={`min-h-[44px] min-w-[40px] sm:min-w-[44px] flex items-center justify-center p-1.5 sm:p-2 focus:outline-none ${
-                transparent ? 'text-white' : 'text-black'
+                lightInk
+                  ? 'text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.5)]'
+                  : 'text-black drop-shadow-[0_1px_4px_rgba(255,255,255,0.9)]'
               }`}
               aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={mobileMenuOpen}

@@ -231,59 +231,61 @@ function ProductModal({ product, onClose, onAdd, onOrder }) {
           />
         </div>
 
-        <div className="md:w-7/12 p-5 sm:p-8 md:overflow-y-auto md:min-h-0 flex flex-col">
-          <span className="text-[10px] font-mono tracking-widest uppercase text-navy-950/60 font-semibold">
-            {product.qualityTier} · {product.blend}
-          </span>
-          <h3 className="font-serif text-2xl sm:text-4xl text-navy-950 font-normal leading-tight mt-1">
-            {product.name}
-          </h3>
-          {product.byline && (
-            <p className="text-sm font-serif italic text-navy-muted">{product.byline}</p>
-          )}
+        <div className="md:w-7/12 p-5 sm:p-7 md:overflow-hidden md:min-h-0 flex flex-col">
+          <div className="md:flex-1 md:min-h-0 md:overflow-y-auto md:pr-2">
+            <span className="text-[10px] font-mono tracking-widest uppercase text-navy-950/60 font-semibold">
+              {product.qualityTier} · {product.blend}
+            </span>
+            <h3 className="font-serif text-2xl sm:text-4xl text-navy-950 font-normal leading-tight mt-1">
+              {product.name}
+            </h3>
+            {product.byline && (
+              <p className="text-sm font-serif italic text-navy-muted">{product.byline}</p>
+            )}
 
-          <p className="text-navy-900 text-xs sm:text-sm font-normal leading-relaxed mt-4 mb-6">
-            {product.description}
-          </p>
+            <p className="text-navy-900 text-xs sm:text-sm font-normal leading-relaxed mt-3 mb-5">
+              {product.description}
+            </p>
 
-          <span className="text-[10px] uppercase font-mono tracking-widest text-navy-950/50 block mb-3">
-            FRAGRANCE PROFILE
-          </span>
-          <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 mb-6">
-            {PROFILE_ROWS.filter(([k]) => profile[k]).map(([k, label]) => (
-              <div
-                key={k}
-                className={
-                  k === 'olfactive' || k === 'bestFor' || k === 'performance' || k === 'character'
-                    ? 'sm:col-span-2'
-                    : ''
-                }
-              >
-                <dt className="text-[9px] uppercase tracking-wider font-mono text-navy-950/40">
-                  {label}
-                </dt>
-                <dd className="text-xs text-navy-950 font-medium leading-relaxed">
-                  {splitList(profile[k]).join(' · ')}
-                </dd>
+            <span className="text-[10px] uppercase font-mono tracking-widest text-navy-950/50 block mb-3">
+              FRAGRANCE PROFILE
+            </span>
+            <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 mb-5">
+              {PROFILE_ROWS.filter(([k]) => profile[k]).map(([k, label]) => (
+                <div
+                  key={k}
+                  className={
+                    k === 'olfactive' || k === 'bestFor' || k === 'performance' || k === 'character'
+                      ? 'sm:col-span-2'
+                      : ''
+                  }
+                >
+                  <dt className="text-[9px] uppercase tracking-wider font-mono text-navy-950/40">
+                    {label}
+                  </dt>
+                  <dd className="text-xs text-navy-950 font-medium leading-relaxed">
+                    {splitList(profile[k]).join(' · ')}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+
+            {direction.length > 0 && (
+              <div className="mb-4">
+                <span className="text-[9px] uppercase tracking-wider font-mono text-navy-950/40 block mb-1.5">
+                  OLFACTIVE DIRECTION
+                </span>
+                <div className="flex flex-wrap gap-1.5">
+                  {direction.map((d) => (
+                    <Chip key={d}>{d}</Chip>
+                  ))}
+                </div>
               </div>
-            ))}
-          </dl>
+            )}
+          </div>
 
-          {direction.length > 0 && (
-            <div className="mb-6">
-              <span className="text-[9px] uppercase tracking-wider font-mono text-navy-950/40 block mb-1.5">
-                OLFACTIVE DIRECTION
-              </span>
-              <div className="flex flex-wrap gap-1.5">
-                {direction.map((d) => (
-                  <Chip key={d}>{d}</Chip>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {/* Variant, Quantity & Order Actions */}
-          <div className="pt-4 border-t border-navy-900/10 space-y-4">
+          {/* Sticky Variant, Quantity & Order Actions */}
+          <div className="shrink-0 pt-4 mt-2 border-t border-navy-900/10 bg-white space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex flex-wrap gap-2">
                 {variants.map((v, idx) => (

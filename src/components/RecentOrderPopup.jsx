@@ -25,8 +25,30 @@ export default function RecentOrderPopup() {
   const [dismissed, setDismissed] = useState(isInitiallyDismissed);
   const [visible, setVisible] = useState(false);
   const [hovered, setHovered] = useState(false);
+  const [raiseForHeroCta, setRaiseForHeroCta] = useState(false);
   const [order, setOrder] = useState(() => pickRandomRecentOrder());
   const lastSigRef = useRef(order.signature);
+
+  useEffect(() => {
+    const syncMobileHeroClearance = () => {
+      const hero = document.getElementById('experience');
+      if (!hero || window.innerWidth >= 768) {
+        setRaiseForHeroCta(false);
+        return;
+      }
+      const rect = hero.getBoundingClientRect();
+      setRaiseForHeroCta(rect.top <= window.innerHeight && rect.bottom > window.innerHeight * 0.35);
+    };
+    syncMobileHeroClearance();
+    window.addEventListener('scroll', syncMobileHeroClearance, { passive: true });
+    window.addEventListener('resize', syncMobileHeroClearance);
+    window.addEventListener('hashchange', syncMobileHeroClearance);
+    return () => {
+      window.removeEventListener('scroll', syncMobileHeroClearance);
+      window.removeEventListener('resize', syncMobileHeroClearance);
+      window.removeEventListener('hashchange', syncMobileHeroClearance);
+    };
+  }, []);
 
   useEffect(() => {
     if (dismissed || drawerOpen) {
@@ -86,7 +108,9 @@ export default function RecentOrderPopup() {
         if (visible) setHovered(true);
       }}
       onMouseLeave={() => setHovered(false)}
-      className={`fixed bottom-4 left-3 sm:left-5 z-40 w-[calc(100vw-1.5rem)] max-w-[336px] transition-[transform,opacity] duration-500 ease-out ${
+      className={`fixed left-3 sm:left-5 z-40 w-[calc(100vw-1.5rem)] max-w-[336px] transition-[transform,opacity,bottom] duration-500 ease-out ${
+        raiseForHeroCta ? 'bottom-20 md:bottom-4' : 'bottom-4'
+      } ${
         shown
           ? 'translate-x-0 opacity-100 pointer-events-auto'
           : '-translate-x-[120%] opacity-0 pointer-events-none'
