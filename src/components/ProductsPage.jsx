@@ -4,6 +4,7 @@ import { ArrowRight, X, Search, ShoppingBag, Plus, Minus, Check, Info } from 'lu
 import { PRODUCTS, AUDIENCES, splitList } from '../data/products';
 import { useCurrency } from '../context/CurrencyContext';
 import { useCart } from '../context/CartContext';
+import { getVariantDiscountInfo } from '../utils/cartHelpers';
 import CurrencySelector from './CurrencySelector';
 
 const AUDIENCE_COPY = {
@@ -42,6 +43,7 @@ function ProductCard({ product, onOpen, onAdd, onOrder }) {
   const { formatPriceFromInr } = useCurrency();
 
   const activeVariant = variants[variantIdx] || variants[0];
+  const pricing = getVariantDiscountInfo(activeVariant);
 
   const handleAdd = () => {
     onAdd(product, activeVariant, 1);
@@ -101,24 +103,37 @@ function ProductCard({ product, onOpen, onAdd, onOrder }) {
                 key={v.id}
                 type="button"
                 onClick={() => setVariantIdx(idx)}
-                className={`px-2 py-1 text-[10px] font-mono rounded-sm border transition-colors ${
-                  idx === variantIdx
+                className={`px-2 py-1 text-[10px] font-mono rounded-sm border transition-colors ${idx === variantIdx
                     ? 'bg-navy-950 text-white border-navy-950'
                     : 'bg-ivory-warm/40 text-navy-900 border-navy-900/15 hover:border-navy-900/40'
-                }`}
+                  }`}
               >
                 {v.label}
               </button>
             ))}
           </div>
 
-          <div className="flex items-baseline justify-between">
-            <span className="text-[10px] font-mono uppercase tracking-wider text-navy-muted">
-              Est. Price
-            </span>
-            <span className="text-base font-mono font-semibold text-navy-950">
-              {formatPriceFromInr(activeVariant.basePriceInr)}
-            </span>
+          <div className="flex items-baseline justify-between gap-2">
+            <div className="flex items-center gap-1.5">
+              <span className="text-[10px] font-mono uppercase tracking-wider text-navy-muted">
+                Price
+              </span>
+              {pricing.hasDiscount && (
+                <span className="px-1.5 py-0.5 bg-navy-950/10 text-navy-950 rounded-sm text-[9px] font-mono font-semibold">
+                  -{pricing.discountPercent}%
+                </span>
+              )}
+            </div>
+            <div className="flex items-baseline gap-2">
+              {pricing.hasDiscount && (
+                <span className="text-xs font-mono text-navy-muted line-through">
+                  {formatPriceFromInr(pricing.retailInr)}
+                </span>
+              )}
+              <span className="text-base font-mono font-semibold text-navy-950">
+                {formatPriceFromInr(pricing.saleInr)}
+              </span>
+            </div>
           </div>
 
           <div className="flex items-center gap-1.5">
@@ -173,6 +188,7 @@ function ProductModal({ product, onClose, onAdd, onOrder }) {
 
   const { profile, variants } = product;
   const activeVariant = variants[variantIdx] || variants[0];
+  const pricing = getVariantDiscountInfo(activeVariant);
   const direction = splitList(profile.direction);
 
   const handleAdd = () => {
@@ -275,11 +291,10 @@ function ProductModal({ product, onClose, onAdd, onOrder }) {
                     key={v.id}
                     type="button"
                     onClick={() => setVariantIdx(idx)}
-                    className={`px-3 py-1.5 text-xs font-mono rounded-sm border transition-colors ${
-                      idx === variantIdx
-                        ? 'bg-navy-950 text-white border-navy-950'
-                        : 'bg-ivory-warm/40 text-navy-900 border-navy-900/15 hover:border-navy-900/40'
-                    }`}
+                    className={`px-3 py-1.5 text-xs font-mono rounded-sm border transition-colors ${idx === variantIdx
+                      ? 'bg-navy-950 text-white border-navy-950'
+                      : 'bg-ivory-warm/40 text-navy-900 border-navy-900/15 hover:border-navy-900/40'
+                      }`}
                   >
                     {v.label}
                   </button>
@@ -307,13 +322,27 @@ function ProductModal({ product, onClose, onAdd, onOrder }) {
               </div>
             </div>
 
-            <div className="flex items-baseline justify-between">
-              <span className="text-xs font-mono uppercase tracking-wider text-navy-muted">
-                Estimated Subtotal ({currency})
-              </span>
-              <span className="text-xl font-mono font-semibold text-navy-950">
-                {formatPriceFromInr(activeVariant.basePriceInr * qty)}
-              </span>
+            <div className="flex items-baseline justify-between gap-3">
+              <div className="flex items-center gap-2">
+                <span className="text-xs font-mono uppercase tracking-wider text-navy-muted">
+                  Estimated Subtotal ({currency})
+                </span>
+                {pricing.hasDiscount && (
+                  <span className="px-1.5 py-0.5 bg-navy-950/10 text-navy-950 rounded-sm text-[10px] font-mono font-semibold">
+                    -{pricing.discountPercent}%
+                  </span>
+                )}
+              </div>
+              <div className="flex items-baseline gap-2.5">
+                {pricing.hasDiscount && (
+                  <span className="text-sm font-mono text-navy-muted line-through">
+                    {formatPriceFromInr(pricing.retailInr * qty)}
+                  </span>
+                )}
+                <span className="text-xl font-mono font-semibold text-navy-950">
+                  {formatPriceFromInr(pricing.saleInr * qty)}
+                </span>
+              </div>
             </div>
 
             <div className="flex flex-col sm:flex-row gap-2.5">
@@ -420,11 +449,10 @@ export default function ProductsPage({ audience = 'both' }) {
                 type="button"
                 onClick={() => setAudience(a.key)}
                 aria-pressed={a.key === current.key}
-                className={`px-3 sm:px-4 py-1.5 sm:py-2 rounded-sm text-[10px] sm:text-xs font-mono uppercase tracking-widest transition-colors ${
-                  a.key === current.key
-                    ? 'bg-navy-950 text-white shadow-md'
-                    : 'bg-white/80 text-navy-900/80 hover:bg-white hover:text-navy-950 border border-navy-900/10'
-                }`}
+                className={`px-3 sm:px-4 py-1.5 sm:py-2 rounded-sm text-[10px] sm:text-xs font-mono uppercase tracking-widest transition-colors ${a.key === current.key
+                  ? 'bg-navy-950 text-white shadow-md'
+                  : 'bg-white/80 text-navy-900/80 hover:bg-white hover:text-navy-950 border border-navy-900/10'
+                  }`}
               >
                 {a.label}
               </button>

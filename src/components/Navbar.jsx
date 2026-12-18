@@ -71,8 +71,10 @@ export default function Navbar({ isHome, onOpenConcierge }) {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 w-full z-50 border-b py-3 ${
-          transparent ? 'bg-transparent border-transparent shadow-none' : 'bg-white border-black/10 shadow-sm'
+        className={`fixed top-0 left-0 w-full z-50 border-b py-3 transition-colors duration-300 ${
+          transparent
+            ? 'bg-transparent border-transparent shadow-none'
+            : 'bg-white/30 backdrop-blur-md border-black/10 shadow-sm'
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center">

@@ -14,6 +14,7 @@ describe('ZAFIZZY catalog & brand data integrity', () => {
       expect(product.variants.length).toBeGreaterThan(0);
       for (const variant of product.variants) {
         expect(variant.basePriceInr).toBeGreaterThan(0);
+        expect(variant.retailPriceInr).toBeGreaterThanOrEqual(variant.basePriceInr);
       }
       expect(Object.keys(product.profile).length).toBeGreaterThanOrEqual(10);
     }
@@ -29,12 +30,17 @@ describe('ZAFIZZY catalog & brand data integrity', () => {
     expect(her).toHaveLength(17);
   });
 
-  it('uses the PDF WhatsApp number and includes all 5 PDF tiers, 5 pillars, reviews, and journal entries', () => {
+  it('uses the PDF WhatsApp number and includes 6-10 varied-rating reviews, 5 tiers, and 5 pillars', () => {
     expect(BRAND_IDENTITY.contact.whatsappNumber).toBe('15807861786');
     expect(BRAND_IDENTITY.contact.displayPhone).toBe('+1 580 (786) 1786');
     expect(WHY_CHOOSE_PILLARS).toHaveLength(5);
     expect(SIGNATURE_COLLECTIONS).toHaveLength(5);
-    expect(PATRON_REVIEWS.length).toBeGreaterThanOrEqual(3);
+    expect(PATRON_REVIEWS.length).toBeGreaterThanOrEqual(6);
+    expect(PATRON_REVIEWS.length).toBeLessThanOrEqual(10);
+    const uniqueRatings = new Set(PATRON_REVIEWS.map((r) => r.rating));
+    expect(uniqueRatings.has(4)).toBe(true);
+    expect(uniqueRatings.has(4.5)).toBe(true);
+    expect(uniqueRatings.has(5)).toBe(true);
     expect(GAZETTE_POSTS.length).toBeGreaterThanOrEqual(3);
   });
 });

@@ -224,28 +224,73 @@ export const PATRON_REVIEWS = [
     id: 1,
     rating: 5,
     quote:
-      'Ordered AL-ZAF after checking the note profile. The almond and roasted coffee opening settles into a really smooth vanilla-amber dry down that easily lasts my full workday without feeling overpowering.',
+      'Ordered AL-ZAF after checking the note profile. The almond and roasted coffee opening settles into a smooth vanilla-amber dry down that lasts my full workday without feeling heavy.',
     author: 'Riyaz Ahmed',
-    title: 'Fragrance Collector, Chennai',
-    verified: 'Verified Order · AL-ZAF (50ml)',
+    title: 'Chennai, Tamil Nadu',
+    verified: 'Verified Buyer · AL-ZAF (50ml)',
   },
   {
     id: 2,
-    rating: 5,
+    rating: 4.5,
     quote:
-      'We sampled Vanilla Fervid and Sheikh Musk V1 for our boutique line. Batch consistency is reliable, the natural blending feels clean on skin, and confirming custom quantities over WhatsApp was quick.',
-    author: 'Marcus Tan',
-    title: 'Boutique Fragrance Buyer, Singapore',
-    verified: 'B2B Partner · Ultra-Premium Range',
+      'Tried Vanilla Fervid in the 50ml spray and really liked how creamy and warm it turns after 20 minutes. Sillage is clean and steady from morning commute right through evening.',
+    author: 'Karthik Subramanian',
+    title: 'Pondicherry',
+    verified: 'Verified Buyer · Vanilla Fervid',
   },
   {
     id: 3,
     rating: 5,
     quote:
-      'Amber Al Shams 722-76 has the deep saffron and agarwood richness you normally only see in far pricier attars. Just a couple of drops hold comfortably until evening, and the shipment arrived securely packed.',
-    author: 'Farhana Siddiqui',
-    title: 'Private Patron, Dubai',
-    verified: 'Verified Order · Amber Al Shams (6ml)',
+      'Picked up YSL Libre and Burberry Her oils for gifting. Both stayed rich on clothes till the next day, and confirming our order quantity on WhatsApp was quick and clear.',
+    author: 'Ayesha Begum',
+    title: 'Hyderabad, Telangana',
+    verified: 'Verified Buyer · 2 Bottles',
+  },
+  {
+    id: 4,
+    rating: 4,
+    quote:
+      'Gissah Imperial Valley has a crisp citrus-spice start and a solid woody oud base. Took a day longer on delivery than I expected, but the bottle was well packed and smells great.',
+    author: 'Praveen Nair',
+    title: 'Kochi, Kerala',
+    verified: 'Verified Buyer · Imperial Valley',
+  },
+  {
+    id: 5,
+    rating: 4.5,
+    quote:
+      'We sampled Sheikh Musk V1 and Amber Al Shams for our boutique shelf. Batch quality feels clean rather than harsh, and the oil concentration holds really well in humid weather.',
+    author: 'Imran Khan',
+    title: 'Bengaluru, Karnataka',
+    verified: 'Verified Buyer · Ultra-Premium Range',
+  },
+  {
+    id: 6,
+    rating: 5,
+    quote:
+      'Ezony Flowers is soft, powdery, and very pleasant for daily wear. Not overly sweet at all—just a balanced rose and musk trail that gets polite compliments at the office.',
+    author: 'Divya Krishnan',
+    title: 'Coimbatore, Tamil Nadu',
+    verified: 'Verified Buyer · Ezony Flowers (50ml)',
+  },
+  {
+    id: 7,
+    rating: 4,
+    quote:
+      'Tobacco Vanille oil in 6ml is potent—two dabs are plenty for evening wear. Slightly strong during the first 10 minutes, then settles into a warm spicy vanilla tone.',
+    author: 'Sameer Qureshi',
+    title: 'Mumbai, Maharashtra',
+    verified: 'Verified Buyer · Tobacco Vanille (6ml)',
+  },
+  {
+    id: 8,
+    rating: 4.5,
+    quote:
+      'Ordered Flower Jazz (Jasmin) Flee It Real as a light floral signature. Clean white jasmine without smelling artificial, and pricing in INR made ordering straightforward.',
+    author: 'Sneha Reddy',
+    title: 'Hyderabad, Telangana',
+    verified: 'Verified Buyer · Flower Jazz (50ml)',
   },
 ];
 

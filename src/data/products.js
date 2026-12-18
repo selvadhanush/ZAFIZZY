@@ -1,21 +1,22 @@
 // ZÄFIZZY product catalogue populated from ZAFIZZY/asset/products.txt (17 fragrances).
 // Product codes are intentionally omitted from the public website per client instructions.
-// Variant prices are provisional INR placeholders pending final per-SKU pricing from the owner.
+// Pricing: `retailPriceInr` is the strikethrough retail cost and `basePriceInr` is the active discounted price (in INR).
+// Update these variant tiers or assign per-product `variants` once the final dropshipping/retail price sheet arrives.
 const IMG = '/products/al-zaf-mellow.webp';
 
 const STANDARD_SPRAY_VARIANTS = [
-  { id: 'perfume-50ml', label: 'Perfume - 50ml', basePriceInr: 2400 },
-  { id: 'oil-6ml', label: 'Perfume Oil - 6ml', basePriceInr: 550 },
+  { id: 'perfume-50ml', label: 'Perfume - 50ml', retailPriceInr: 3200, basePriceInr: 2400 },
+  { id: 'oil-6ml', label: 'Perfume Oil - 6ml', retailPriceInr: 750, basePriceInr: 550 },
 ];
 
 const EXTRAIT_SPRAY_VARIANTS = [
-  { id: 'perfume-50ml', label: 'Perfume - 50ml', basePriceInr: 2800 },
-  { id: 'oil-6ml', label: 'Perfume Oil - 6ml', basePriceInr: 650 },
+  { id: 'perfume-50ml', label: 'Perfume - 50ml', retailPriceInr: 3800, basePriceInr: 2800 },
+  { id: 'oil-6ml', label: 'Perfume Oil - 6ml', retailPriceInr: 900, basePriceInr: 650 },
 ];
 
 const ATTAR_VARIANTS = [
-  { id: 'oil-6ml', label: 'Perfume Oil - 6ml', basePriceInr: 650 },
-  { id: 'oil-12ml', label: 'Perfume Oil - 12ml', basePriceInr: 1200 },
+  { id: 'oil-6ml', label: 'Perfume Oil - 6ml', retailPriceInr: 900, basePriceInr: 650 },
+  { id: 'oil-12ml', label: 'Perfume Oil - 12ml', retailPriceInr: 1650, basePriceInr: 1200 },
 ];
 
 export const PRODUCTS = [

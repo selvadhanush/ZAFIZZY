@@ -3,6 +3,7 @@ import {
   addCartItem,
   computeCartTotals,
   getCartCount,
+  getVariantDiscountInfo,
   removeCartItem,
   updateCartQty,
 } from '../cartHelpers';
@@ -12,10 +13,30 @@ const sampleProduct = {
   name: 'AL-ZAF',
   image: '/products/al-zaf-mellow.webp',
 };
-const variant50 = { id: 'perfume-50ml', label: 'Perfume - 50ml', basePriceInr: 2400 };
+const variant50 = {
+  id: 'perfume-50ml',
+  label: 'Perfume - 50ml',
+  retailPriceInr: 3200,
+  basePriceInr: 2400,
+};
 const variant6 = { id: 'oil-6ml', label: 'Perfume Oil - 6ml', basePriceInr: 550 };
 
 describe('cartHelpers', () => {
+  it('computes discount percentage and falls back cleanly without retail discount', () => {
+    expect(getVariantDiscountInfo(variant50)).toEqual({
+      saleInr: 2400,
+      retailInr: 3200,
+      hasDiscount: true,
+      discountPercent: 25,
+    });
+    expect(getVariantDiscountInfo(variant6)).toEqual({
+      saleInr: 550,
+      retailInr: 550,
+      hasDiscount: false,
+      discountPercent: 0,
+    });
+  });
+
   it('adds distinct product variants, merges duplicates, updates qty, and removes items', () => {
     let items = [];
     items = addCartItem(items, sampleProduct, variant50, 1);

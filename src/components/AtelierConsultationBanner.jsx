@@ -35,7 +35,7 @@ export default function AtelierConsultationBanner({ onOpenConcierge }) {
   }, []);
 
   return (
-    <section className="relative py-12 sm:py-16 md:py-24 bg-white overflow-hidden">
+    <section className="relative py-12 sm:py-16 md:py-24 bg-white/60 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
         <div
           ref={bannerRef}

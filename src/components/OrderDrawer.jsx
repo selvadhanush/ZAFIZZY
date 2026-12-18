@@ -362,9 +362,16 @@ export default function OrderDrawer() {
                       </div>
 
                       <div className="text-right shrink-0 flex flex-col items-end justify-between gap-2">
-                        <span className="text-xs font-mono font-semibold text-navy-950">
-                          {formatConverted(line.lineTotal)}
-                        </span>
+                        <div className="flex items-baseline gap-1.5">
+                          {line.hasDiscount && (
+                            <span className="text-[10px] font-mono text-navy-muted line-through">
+                              {formatConverted(line.retailLineTotal)}
+                            </span>
+                          )}
+                          <span className="text-xs font-mono font-semibold text-navy-950">
+                            {formatConverted(line.lineTotal)}
+                          </span>
+                        </div>
                         <button
                           type="button"
                           onClick={() => removeItem(line.key)}
@@ -387,14 +394,21 @@ export default function OrderDrawer() {
                   </div>
                   <div className="flex items-center justify-between text-base font-serif">
                     <span>Estimated Total</span>
-                    <span className="font-mono font-semibold">
-                      {formatConverted(totals.total)}
-                    </span>
+                    <div className="flex items-baseline gap-2">
+                      {totals.retailTotal > totals.total && (
+                        <span className="text-xs font-mono text-white/60 line-through">
+                          {formatConverted(totals.retailTotal)}
+                        </span>
+                      )}
+                      <span className="font-mono font-semibold">
+                        {formatConverted(totals.total)}
+                      </span>
+                    </div>
                   </div>
                   <p className="text-[10px] text-white/75 flex items-start gap-1.5 leading-relaxed pt-1 border-t border-white/15">
                     <Info className="w-3.5 h-3.5 shrink-0 mt-0.5 text-mist-blue" />
                     <span>
-                      Prices shown are approximate based on exchange rates. Final price will be confirmed via WhatsApp.
+                      Prices shown are approximate based on exchange rate. Final price will be confirmed via WhatsApp.
                     </span>
                   </p>
                 </div>
